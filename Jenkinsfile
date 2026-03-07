@@ -80,7 +80,7 @@ pipeline {
       steps {
         sh '''
           docker run --rm -v $PWD/infra:/infra bridgecrew/checkov \
-            -d /infra --soft-fail=false
+            -d /infra
         '''
       }
     }
