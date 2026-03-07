@@ -23,14 +23,13 @@ pipeline {
 
     stage('Build & Unit Tests') {
         steps {
-            script {
-            docker.image('node:18-alpine').inside {
-                dir('app/backend') {
-                sh 'npm install'
-                sh 'npm test || echo "No tests yet"'
-                }
-            }
-            }
+            sh '''
+            docker run --rm \
+                -v $PWD/app/backend:/app \
+                -w /app \
+                node:18-alpine \
+                sh -c "npm install && (npm test || echo 'No tests yet')"
+            '''
         }
     }
 
