@@ -23,16 +23,12 @@ pipeline {
 
     stage('Build & Unit Tests') {
         steps {
-            sh '''
-            docker run --rm \
-                -v $PWD/app/backend:/app \
-                -w /app \
-                node:18-alpine \
-                sh -c "npm install && (npm test || echo 'No tests yet')"
-            '''
+            dir('app/backend') {
+                sh 'npm install'
+                sh 'npm test'
+            }
         }
     }
-
     stage('SAST - SonarQube') {
       steps {
         withSonarQubeEnv(SONARQUBE_ENV) {
