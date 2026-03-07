@@ -1,9 +1,6 @@
 pipeline {
   agent any
 
-  tools {
-    nodejs 'NodeJS'
-  }
 
   environment {
     AZURE_CREDENTIALS = credentials('azure-sp-devsecops')
@@ -25,12 +22,16 @@ pipeline {
     }
 
     stage('Build & Unit Tests') {
-      steps {
-        dir('app/backend') {
-          sh 'npm install'
-          sh 'npm test || echo "No tests yet"'
+        steps {
+            script {
+            docker.image('node:18-alpine').inside {
+                dir('app/backend') {
+                sh 'npm install'
+                sh 'npm test || echo "No tests yet"'
+                }
+            }
+            }
         }
-      }
     }
 
     stage('SAST - SonarQube') {
