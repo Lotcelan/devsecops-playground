@@ -96,10 +96,10 @@ pipeline {
           az acr login -n ${ACR_NAME%%.*}
 
           docker tag ${IMAGE_NAME}-backend:latest ${IMAGE_NAME}-backend:${BUILD_NUMBER}
-          docker push ${IMAGE_NAME}-backend:${BUILD_NUMBER}
+          docker push ${IMAGE_NAME}-backend:latest
 
           docker tag ${IMAGE_NAME}-frontend:latest ${IMAGE_NAME}-frontend:${BUILD_NUMBER}
-          docker push ${IMAGE_NAME}-frontend:${BUILD_NUMBER}
+          docker push ${IMAGE_NAME}-frontend:latest
         '''
       }
     }
