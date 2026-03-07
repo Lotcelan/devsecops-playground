@@ -8,6 +8,7 @@ pipeline {
     ACR_NAME = 'acrdevsecopse57eb042.azurecr.io'
     IMAGE_NAME = "${env.ACR_NAME}/devsecops-app"
 
+    SONARQUBE_TOKEN = credentials('jenkins-sonar-token')
     AZURE_TENANT_ID = credentials('azure-tenant-id')
     AZURE_SUBSCRIPTION_ID = credentials('azure-subscription-id')
     
@@ -37,7 +38,7 @@ pipeline {
               -Dsonar.projectKey=devsecops-azure-aks \
               -Dsonar.sources=app \
               -Dsonar.host.url=$SONAR_HOST_URL \
-              -Dsonar.login=$SONAR_AUTH_TOKEN
+              -Dsonar.login=$SONARQUBE_TOKEN
           '''
         }
       }
