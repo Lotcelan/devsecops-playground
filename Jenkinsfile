@@ -127,7 +127,15 @@ pipeline {
             --resource-group rg-devsecops-aks \
             --name aks-devsecops --overwrite-existing
 
-          kubectl apply -f k8s/
+          # Apply namespace first and wait
+          kubectl apply -f k8s/namespace.yaml
+          kubectl wait --for=condition=Ready --timeout=60s namespace/devsecops-app || true
+          
+          # Apply remaining resources
+          kubectl apply -f k8s/configmap.yaml
+          kubectl apply -f k8s/backend-deployment.yaml
+          kubectl apply -f k8s/frontend-deployment.yaml
+          kubectl apply -f k8s/networkpolicy.yaml
         '''
       }
     }
