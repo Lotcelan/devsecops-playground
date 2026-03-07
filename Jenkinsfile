@@ -1,6 +1,10 @@
 pipeline {
   agent any
 
+  tools {
+    nodejs 'NodeJS'
+  }
+
   environment {
     AZURE_CREDENTIALS = credentials('azure-sp-devsecops')
     SONARQUBE_ENV = 'sonarqube'
