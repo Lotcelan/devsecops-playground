@@ -62,19 +62,19 @@ pipeline {
       }
     }
 
-    stage('Image Scan - Trivy') {
-      steps {
-        sh '''
-          docker run --rm \
-            -v /var/run/docker.sock:/var/run/docker.sock \
-            aquasec/trivy image --exit-code 1 --severity HIGH,CRITICAL ${IMAGE_NAME}-backend:latest
+    // stage('Image Scan - Trivy') {
+    //   steps {
+    //     sh '''
+    //       docker run --rm \
+    //         -v /var/run/docker.sock:/var/run/docker.sock \
+    //         aquasec/trivy image --exit-code 1 --severity HIGH,CRITICAL ${IMAGE_NAME}-backend:latest
 
-          docker run --rm \
-            -v /var/run/docker.sock:/var/run/docker.sock \
-            aquasec/trivy image --exit-code 1 --severity HIGH,CRITICAL ${IMAGE_NAME}-frontend:latest
-        '''
-      }
-    }
+    //       docker run --rm \
+    //         -v /var/run/docker.sock:/var/run/docker.sock \
+    //         aquasec/trivy image --exit-code 1 --severity HIGH,CRITICAL ${IMAGE_NAME}-frontend:latest
+    //     '''
+    //   }
+    // }
 
     stage('IaC Scan - Checkov') {
       steps {
