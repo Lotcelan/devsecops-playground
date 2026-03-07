@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: devsecops-app
+data:
+  backend.url: "http://backend:3000"
+  app.environment: "production"
+  log.level: "info"
