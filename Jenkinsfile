@@ -11,7 +11,7 @@ pipeline {
     SONARQUBE_TOKEN = credentials('jenkins-sonar-token')
     AZURE_TENANT_ID = credentials('azure-tenant-id')
     AZURE_SUBSCRIPTION_ID = credentials('azure-subscription-id')
-    
+
   }
 
   stages {
