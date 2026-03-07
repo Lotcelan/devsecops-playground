@@ -21,12 +21,17 @@ spec:
       - name: frontend
         image: acrdevsecopse57eb042.azurecr.io/devsecops-app-frontend:latest
         ports:
-        - containerPort: 80
+        - containerPort: 8080
           name: http
           protocol: TCP
         env:
         - name: BACKEND_URL
           value: "http://backend:3000"
+        volumeMounts:
+        - name: cache
+          mountPath: /var/cache/nginx
+        - name: run
+          mountPath: /var/run
         resources:
           requests:
             cpu: 50m
@@ -37,7 +42,7 @@ spec:
         livenessProbe:
           httpGet:
             path: /
-            port: 80
+            port: 8080
           initialDelaySeconds: 10
           periodSeconds: 10
           timeoutSeconds: 3
@@ -45,7 +50,7 @@ spec:
         readinessProbe:
           httpGet:
             path: /
-            port: 80
+            port: 8080
           initialDelaySeconds: 5
           periodSeconds: 5
           timeoutSeconds: 2
@@ -58,6 +63,11 @@ spec:
             drop:
             - ALL
           readOnlyRootFilesystem: true
+      volumes:
+      - name: cache
+        emptyDir: {}
+      - name: run
+        emptyDir: {}
 ---
 apiVersion: v1
 kind: Service
@@ -72,7 +82,7 @@ spec:
     app: frontend
   ports:
   - port: 80
-    targetPort: 80
+    targetPort: 8080
     protocol: TCP
     name: http
   sessionAffinity: None
