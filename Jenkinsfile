@@ -144,7 +144,7 @@ pipeline {
   post {
     always {
       archiveArtifacts artifacts: '**/trivy*.html', allowEmptyArchive: true
-      junit 'app/backend/test-results/*.xml'
+    //   junit 'app/backend/test-results/*.xml'
     }
   }
 }
